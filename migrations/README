@@ -1,0 +1,21 @@
+Migraciones de base de datos de Audit System.
+
+La configuración usa las mismas variables DB_NAME, DB_PORT, DB_HOST,
+DB_USER y DB_PASSWORD que la aplicación. Las credenciales no se guardan
+en alembic.ini.
+
+Comandos habituales, ejecutados desde la raíz del proyecto:
+
+    python -m alembic current
+    python -m alembic check
+    python -m alembic revision --autogenerate -m "descripcion del cambio"
+    python -m alembic upgrade head
+    python -m alembic downgrade -1
+
+Toda revisión generada automáticamente debe inspeccionarse antes de aplicar.
+
+La revisión 57ed50d0458e es un baseline de la base que ya existía al adoptar
+Alembic. Fue marcada con `stamp` porque las tablas coincidían con los modelos.
+Su upgrade es vacío y, por sí sola, no construye el esquema completo en una
+base nueva. Crear una migración inicial reproducible para instalaciones desde
+cero queda pendiente antes de necesitar nuevos entornos o despliegues.
